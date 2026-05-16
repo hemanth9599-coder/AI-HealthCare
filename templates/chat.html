@@ -1,0 +1,51 @@
+<link rel="stylesheet" href="/static/style.css">
+
+<div class="chat-wrapper">
+
+    <!-- HEADER -->
+    <div class="chat-header">
+        🏥 HealthAI Assistant — Welcome {{user}}
+    </div>
+
+    <!-- CHAT AREA -->
+    <div id="chatbox" class="chatbox"></div>
+
+    <!-- INPUT AREA -->
+    <div class="chat-input">
+        <input id="msg" placeholder="Ask anything about health or insurance...">
+        <button onclick="send()">Send</button>
+        <button onclick="startMic()">🎤</button>
+        <a href="/logout"><button class="logout">Logout</button></a>
+    </div>
+
+</div>
+
+<script>
+function send(){
+let m=msg.value.trim();
+if(!m) return;
+
+chatbox.innerHTML+=`<div class="msg user">${m}</div>`;
+chatbox.innerHTML+=`<div class="msg bot typing">Typing...</div>`;
+
+fetch("/ask",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({msg:m})
+})
+.then(r=>r.json())
+.then(d=>{
+document.querySelector(".typing").remove();
+chatbox.innerHTML+=`<div class="msg bot">${d.reply}</div>`;
+chatbox.scrollTop=chatbox.scrollHeight;
+});
+
+msg.value="";
+}
+
+function startMic(){
+const rec=new(window.SpeechRecognition||window.webkitSpeechRecognition)();
+rec.onresult=e=>msg.value=e.results[0][0].transcript;
+rec.start();
+}
+</script>

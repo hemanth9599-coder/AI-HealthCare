@@ -1,0 +1,160 @@
+body{
+    margin:0;
+    font-family:Arial;
+    background:#f3f4f6;
+}
+
+/* MAIN WRAPPER */
+.chat-wrapper{
+    width:90%;
+    max-width:1000px;
+    margin:30px auto;
+    background:white;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    display:flex;
+    flex-direction:column;
+    height:85vh;
+}
+
+/* HEADER */
+.chat-header{
+    background:linear-gradient(90deg,#3b82f6,#2563eb);
+    color:white;
+    padding:18px;
+    font-size:18px;
+    border-radius:12px 12px 0 0;
+}
+
+/* CHAT AREA */
+.chatbox{
+    flex:1;
+    padding:20px;
+    overflow-y:auto;
+}
+
+/* MESSAGE STYLE */
+.msg{
+    padding:12px;
+    margin:10px 0;
+    border-radius:12px;
+    max-width:65%;
+}
+
+.user{
+    background:#3b82f6;
+    color:white;
+    margin-left:auto;
+}
+
+.bot{
+    background:#e5e7eb;
+}
+
+/* INPUT AREA */
+.chat-input{
+    display:flex;
+    padding:15px;
+    background:#f9fafb;
+    border-top:1px solid #ddd;
+    gap:10px;
+}
+
+.chat-input input{
+    flex:1;
+    padding:12px;
+    border-radius:10px;
+    border:1px solid #ccc;
+}
+
+.chat-input button{
+    padding:12px 18px;
+    border:none;
+    border-radius:10px;
+    background:#3b82f6;
+    color:white;
+    cursor:pointer;
+}
+
+.chat-input button:hover{
+    background:#2563eb;
+}
+
+/* LOGOUT BUTTON */
+.logout{
+    background:#6b7280 !important;
+}
+
+.logout:hover{
+    background:#4b5563 !important;
+}
+/* LOGIN PAGE */
+
+.login-wrapper{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#f3f4f6;
+}
+
+.login-card{
+    width:400px;
+    padding:30px;
+    background:white;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+    text-align:center;
+}
+
+.login-card h1{
+    color:#2563eb;
+    margin-bottom:10px;
+}
+
+.login-card span{
+    color:#2563eb;
+}
+
+.login-card p{
+    color:#666;
+    margin-bottom:20px;
+}
+
+/* INPUTS */
+.login-card input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:10px;
+    border:1px solid #ccc;
+}
+
+/* BUTTON */
+.login-card button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#3b82f6;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.login-card button:hover{
+    background:#2563eb;
+}
+
+/* LINK */
+.link{
+    display:block;
+    margin-top:15px;
+    color:#2563eb;
+    text-decoration:none;
+}
+
+/* ERROR */
+.error{
+    color:red;
+}
